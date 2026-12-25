@@ -40,7 +40,7 @@ extern led_config_t g_led_config;
 // Define custom keycodes
 enum gianlu_keycodes {
 
-    // Macro Outlook
+    // Macro Outlook - layer 5
 	MA_OBNG = SAFE_RANGE,
 	MA_OBNS,
 	MA_OCDC,
@@ -51,7 +51,7 @@ enum gianlu_keycodes {
 	MA_OBCH,
 	MA_OBCS,    //
 
-    // Macro Ticket
+    // Macro Ticket - layer 6
     MA_TRES,    // "Restartato"
     MA_TREP,    // "Restartato come da prosa"
     MA_TNOT,    // "Notificato"
@@ -59,7 +59,7 @@ enum gianlu_keycodes {
     MA_TNRR,    // "Notificato al reperibile e restartato su sua richiesta"
     MA_TFGC,    // "Fase da completare già in complete, fase completata"
 
-    // Macro Ritardi
+    // Macro Ritardi - layer 7
     MA_RPIE,    // "Pred in exec"
     MA_RECV,    // "Prec <CTRL + V> in exec" --- TEST ---
     MA_RNOT,    // " - NOTIFICATO"
