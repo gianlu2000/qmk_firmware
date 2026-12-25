@@ -40,7 +40,7 @@ extern led_config_t g_led_config;
 // Define custom keycodes
 enum gianlu_keycodes {
 
-    // Macro Outlook
+    // Macro Outlook - layer 5
 	MA_OBNG = SAFE_RANGE,
 	MA_OBNS,
 	MA_OCDC,
@@ -49,15 +49,21 @@ enum gianlu_keycodes {
 	MA_OCOF,
 	MA_OCOS,
 	MA_OBCH,
-	MA_OBCS,
+	MA_OBCS,    //
 
-    // Macro Ticket
-    MA_TRES,
-    MA_TREP,
-    MA_TNOT,
-    MA_TNOR,
-    MA_TNRR,
-    MA_TFGC,
+    // Macro Ticket - layer 6
+    MA_TRES,    // "Restartato"
+    MA_TREP,    // "Restartato come da prosa"
+    MA_TNOT,    // "Notificato"
+    MA_TNOR,    // "Notificato al reperibile"
+    MA_TNRR,    // "Notificato al reperibile e restartato su sua richiesta"
+    MA_TFGC,    // "Fase da completare già in complete, fase completata"
+
+    // Macro Ritardi - layer 7
+    MA_RPIE,    // "Pred in exec"
+    MA_RECV,    // "Prec <CTRL + V> in exec" --- TEST ---
+    MA_RNOT,    // " - NOTIFICATO"
+    MA_RNTK,    // ", notificato" - testo per ticket --- TEST ---
 };
 
 // Process custom keycodes
@@ -99,7 +105,7 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
     }
     switch (keycode) {
 
-		// Macro Outlook
+		// Macro Outlook - MA_O = "Outlook"
         case MA_OBNG:
             if (record->event.pressed) {
                 start_macro("Buongiorno,\n", g_led_config.matrix_co[record->event.key.row][record->event.key.col]);
@@ -154,7 +160,7 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
             }
             break;
 
-        // Macro Ticket
+        // Macro Ticket - MA_T = "Ticket"
         case MA_TRES:
             if (record->event.pressed) {
                 start_macro("Restartato", g_led_config.matrix_co[record->event.key.row][record->event.key.col]);
@@ -188,6 +194,31 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
         case MA_TFGC:
             if (record->event.pressed) {
                 start_macro("Fase da completare già in complete, fase completata", g_led_config.matrix_co[record->event.key.row][record->event.key.col]);
+            }
+            break;
+
+        // Macro Ritardi - MA_R = "Ritardi"
+        case MA_RPIE:
+            if (record->event.pressed) {
+                start_macro("Pred in exec", g_led_config.matrix_co[record->event.key.row][record->event.key.col]);
+            }
+            break;
+
+        case MA_RECV:
+            if (record->event.pressed) {
+                start_macro("Prec <CTRL + V> in exec", g_led_config.matrix_co[record->event.key.row][record->event.key.col]);
+            }
+            break;
+
+        case MA_RNOT:
+            if (record->event.pressed) {
+                start_macro(" - NOTIFICATO", g_led_config.matrix_co[record->event.key.row][record->event.key.col]);
+            }
+            break;
+    
+        case MA_RNTK:
+            if (record->event.pressed) {
+                start_macro(", notificato", g_led_config.matrix_co[record->event.key.row][record->event.key.col]);
             }
             break;
 
@@ -405,7 +436,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 	_______, 	KC_BRID,   	KC_BRIU,    _______,  	_______,   	_______,   	_______,   	KC_MPRV,   	KC_MPLY,   	KC_MNXT,  	KC_MUTE, 	KC_VOLD, 	KC_VOLU,	_______,	_______,	_______,
 	_______, 	LNK_BLE1,  	LNK_BLE2,  	LNK_BLE3,  	LNK_RF,   	_______,   	_______,   	_______,   	_______,   	_______,  	_______,   	_______,	_______, 				_______,	_______,
 	_______, 	_______,   	_______,   	_______,  	_______,   	_______,   	_______,   	_______,   	_______,   	MO(5),  	MO(6),     	DEV_RESET,	SLEEP_MODE, 			BAT_SHOW,	_______,
-	_______,	_______,   	_______,   	_______,  	_______,   	_______,   	_______,	_______,   	_______,   	_______,  	_______,	_______, 	 						_______,	_______,
+	_______,	_______,   	_______,   	_______,  	_______,   	_______,   	_______,	_______,   	_______,   	MO(7),     	_______,	_______, 	 						_______,	_______,
 	_______,				_______,   	_______,   	RGB_TEST,  	_______,   	BAT_NUM,   	_______,	MO(4), 		RGB_SPD,	RGB_SPI,	_______,				_______,	RGB_VAI,	_______,
 	_______,	_______,	_______,										_______, 							_______,	MO(3),   	_______,				RGB_MOD,	RGB_VAD,    RGB_HUI),
 
@@ -418,7 +449,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 	_______,				_______,   	_______,   	_______,  	_______,   	_______,   	_______,   	_______,   	SIDE_SPD,	SIDE_SPI,	_______,				_______,	SIDE_VAI,	_______,
 	_______,	_______,	_______,										_______, 							_______,	MO(4),   	_______,				SIDE_MOD,	SIDE_VAD,   SIDE_HUI),
 
-// layer 5 - Outlook
+// layer 5 - Outlook - Fn + O
 [5] = LAYOUT_ansi_84(
 	_______, 	_______,  	_______,  	_______, 	_______,  	_______,  	_______,  	_______,  	_______,  	_______, 	_______, 	_______, 	_______, 	_______,	_______,	_______,
 	_______, 	MA_OBNG,   	MA_OCDC,   	MA_OJAB,  	MA_OCOF,   	MA_OBCH,   	_______,   	_______,   	_______,   	_______,  	_______,   	_______,	_______, 				_______,	_______,
@@ -427,14 +458,23 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 	_______,				_______,   	_______,   	_______,  	_______,   	_______,   	_______,   	_______,   	_______,	_______,	_______,				_______,	_______,	_______,
 	_______,	_______,	_______,										_______, 							_______,	MO(5),   	_______,				_______,	_______,   _______),
 
-// layer 6 - Ticket
+// layer 6 - Ticket - Fn + P
 [6] = LAYOUT_ansi_84(
 	_______, 	_______,  	_______,  	_______, 	_______,  	_______,  	_______,  	_______,  	_______,  	_______, 	_______, 	_______, 	_______, 	_______,	_______,	_______,
 	_______, 	MA_TRES,   	MA_TNOT,   	MA_TNRR,  	_______,   	_______,   	_______,   	_______,   	_______,   	_______,  	_______,   	_______,	_______, 				_______,	_______,
 	_______, 	MA_TREP,   	MA_TNOR,   	_______,  	_______,   	_______,   	_______,   	_______,   	_______,   	_______,  	_______,   	_______,	_______, 				_______,	_______,
 	_______,	_______,   	_______,   	_______,  	_______,   	MA_TFGC,   	_______,   	_______,   	_______,   	_______,  	_______,	_______, 	 						_______,	_______,
 	_______,				_______,   	_______,   	_______,  	_______,   	_______,   	_______,   	_______,   	_______,	_______,	_______,				_______,	_______,	_______,
-	_______,	_______,	_______,										_______, 							_______,	MO(6),   	_______,				_______,	_______,   _______)
+	_______,	_______,	_______,										_______, 							_______,	MO(6),   	_______,				_______,	_______,   _______),
+
+// layer 7 - Ritardi - Fn + L
+[7] = LAYOUT_ansi_84(
+	_______, 	_______,  	_______,  	_______, 	_______,  	_______,  	_______,  	_______,  	_______,  	_______, 	_______, 	_______, 	_______, 	_______,	_______,	_______,
+	_______, 	MA_RPIE,   	MA_RNOT,   	_______,  	_______,   	_______,   	_______,   	_______,   	_______,   	_______,  	_______,   	_______,	_______, 				_______,	_______,
+	_______, 	MA_RECV,   	MA_RNTK,   	_______,  	_______,   	_______,   	_______,   	_______,   	_______,   	_______,  	_______,   	_______,	_______, 				_______,	_______,
+	_______,	_______,   	_______,   	_______,  	_______,   	_______,   	_______,   	_______,   	_______,   	_______,  	_______,	_______, 	 						_______,	_______,
+	_______,				_______,   	_______,   	_______,  	_______,   	_______,   	_______,   	_______,   	_______,	_______,	_______,				_______,	_______,	_______,
+	_______,	_______,	_______,										_______, 							_______,	MO(7),   	_______,				_______,	_______,   _______)
 };
 
 
@@ -712,6 +752,36 @@ bool rgb_matrix_indicators_user(void) {
 
         // Breathing light effect
         rgb_matrix_set_color(41, 0, breathe, 0);   // P
+
+    } else if (layer_state_is(7)) {
+        // se una macro è in riproduzione e l'origine è questo layer, non applicare l'effetto respiro
+        if (macro_running && macro_origin_layer == 7) {
+            return false;
+        }
+        // se sei nel layer Fn di Ritardi, mostra i colori specifici per quel layer e un effetto di respiro sul tasto L
+
+        uint16_t t = timer_read();
+        uint8_t phase = (t >> 3);   // velocità (più grande = più lento)
+
+        uint8_t breathe;
+
+        if (phase & 0x80) {
+            breathe = 255 - ((phase & 0x7F) << 1);
+        } else {
+            breathe = (phase & 0x7F) << 1;
+        }
+
+        breathe = (breathe * 153) / 255; // riduci la luminosità al 60% (153/255)
+
+        // Tasti colorati per layer Ritardi attivo
+        rgb_matrix_set_color(29, 204, 0, 204);   // 1
+        rgb_matrix_set_color(28, 204, 0, 204);   // 2
+
+        rgb_matrix_set_color(32, 204, 0, 204);   // Q
+        rgb_matrix_set_color(33, 0, 255, 0);   // W
+
+        // Breathing light effect
+        rgb_matrix_set_color(50, breathe, 0, breathe);   // L (magenta breathing)
 
     } else {
         // se non sei in nessuno dei layer Fn, lascia tutto come è
