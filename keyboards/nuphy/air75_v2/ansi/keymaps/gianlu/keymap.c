@@ -436,7 +436,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 	_______, 	KC_BRID,   	KC_BRIU,    _______,  	_______,   	_______,   	_______,   	KC_MPRV,   	KC_MPLY,   	KC_MNXT,  	KC_MUTE, 	KC_VOLD, 	KC_VOLU,	_______,	_______,	_______,
 	_______, 	LNK_BLE1,  	LNK_BLE2,  	LNK_BLE3,  	LNK_RF,   	_______,   	_______,   	_______,   	_______,   	_______,  	_______,   	_______,	_______, 				_______,	_______,
 	_______, 	_______,   	_______,   	_______,  	_______,   	_______,   	_______,   	_______,   	_______,   	MO(5),  	MO(6),     	DEV_RESET,	SLEEP_MODE, 			BAT_SHOW,	_______,
-	_______,	_______,   	_______,   	_______,  	_______,   	_______,   	_______,	_______,   	_______,   	_______,  	_______,	_______, 	 						_______,	_______,
+	_______,	_______,   	_______,   	_______,  	_______,   	_______,   	_______,	_______,   	_______,   	MO(7),     	_______,	_______, 	 						_______,	_______,
 	_______,				_______,   	_______,   	RGB_TEST,  	_______,   	BAT_NUM,   	_______,	MO(4), 		RGB_SPD,	RGB_SPI,	_______,				_______,	RGB_VAI,	_______,
 	_______,	_______,	_______,										_______, 							_______,	MO(3),   	_______,				RGB_MOD,	RGB_VAD,    RGB_HUI),
 
@@ -470,8 +470,8 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 // layer 7 - Ritardi - Fn + L
 [7] = LAYOUT_ansi_84(
 	_______, 	_______,  	_______,  	_______, 	_______,  	_______,  	_______,  	_______,  	_______,  	_______, 	_______, 	_______, 	_______, 	_______,	_______,	_______,
-	_______, 	_______,   	_______,   	_______,  	_______,   	_______,   	_______,   	_______,   	_______,   	_______,  	_______,   	_______,	_______, 				_______,	_______,
-	_______, 	_______,   	_______,   	_______,  	_______,   	_______,   	_______,   	_______,   	_______,   	_______,  	_______,   	_______,	_______, 				_______,	_______,
+	_______, 	MA_RPIE,   	MA_RNOT,   	_______,  	_______,   	_______,   	_______,   	_______,   	_______,   	_______,  	_______,   	_______,	_______, 				_______,	_______,
+	_______, 	MA_RECV,   	MA_RNTK,   	_______,  	_______,   	_______,   	_______,   	_______,   	_______,   	_______,  	_______,   	_______,	_______, 				_______,	_______,
 	_______,	_______,   	_______,   	_______,  	_______,   	_______,   	_______,   	_______,   	_______,   	_______,  	_______,	_______, 	 						_______,	_______,
 	_______,				_______,   	_______,   	_______,  	_______,   	_______,   	_______,   	_______,   	_______,	_______,	_______,				_______,	_______,	_______,
 	_______,	_______,	_______,										_______, 							_______,	MO(7),   	_______,				_______,	_______,   _______)
@@ -752,6 +752,36 @@ bool rgb_matrix_indicators_user(void) {
 
         // Breathing light effect
         rgb_matrix_set_color(41, 0, breathe, 0);   // P
+
+    } else if (layer_state_is(7)) {
+        // se una macro è in riproduzione e l'origine è questo layer, non applicare l'effetto respiro
+        if (macro_running && macro_origin_layer == 7) {
+            return false;
+        }
+        // se sei nel layer Fn di Ritardi, mostra i colori specifici per quel layer e un effetto di respiro sul tasto L
+
+        uint16_t t = timer_read();
+        uint8_t phase = (t >> 3);   // velocità (più grande = più lento)
+
+        uint8_t breathe;
+
+        if (phase & 0x80) {
+            breathe = 255 - ((phase & 0x7F) << 1);
+        } else {
+            breathe = (phase & 0x7F) << 1;
+        }
+
+        breathe = (breathe * 153) / 255; // riduci la luminosità al 60% (153/255)
+
+        // Tasti colorati per layer Ritardi attivo
+        rgb_matrix_set_color(29, 204, 0, 204);   // 1
+        rgb_matrix_set_color(28, 204, 0, 204);   // 2
+
+        rgb_matrix_set_color(32, 204, 0, 204);   // Q
+        rgb_matrix_set_color(33, 0, 255, 0);   // W
+
+        // Breathing light effect
+        rgb_matrix_set_color(50, breathe, 0, breathe);   // L (magenta breathing)
 
     } else {
         // se non sei in nessuno dei layer Fn, lascia tutto come è
